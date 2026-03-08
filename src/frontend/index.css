@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Warm ink-dark theme (always dark) */
+    --background: 0.13 0.006 270;
+    --foreground: 0.94 0.008 90;
+    --card: 0.165 0.008 270;
+    --card-foreground: 0.94 0.008 90;
+    --popover: 0.18 0.01 270;
+    --popover-foreground: 0.94 0.008 90;
+
+    /* Citrus-green accent as primary */
+    --primary: 0.82 0.18 132;
+    --primary-foreground: 0.12 0.006 270;
+
+    --secondary: 0.22 0.01 270;
+    --secondary-foreground: 0.88 0.008 90;
+
+    --muted: 0.2 0.008 270;
+    --muted-foreground: 0.58 0.01 270;
+
+    --accent: 0.22 0.012 270;
+    --accent-foreground: 0.94 0.008 90;
+
+    --destructive: 0.62 0.21 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.01 270;
+    --input: 0.22 0.01 270;
+    --ring: 0.82 0.18 132;
+
+    /* Chart tokens */
+    --chart-1: 0.82 0.18 132;
+    --chart-2: 0.7 0.15 200;
+    --chart-3: 0.65 0.18 50;
+    --chart-4: 0.72 0.14 320;
+    --chart-5: 0.62 0.21 25;
+
+    /* Sidebar */
+    --sidebar: 0.16 0.008 270;
+    --sidebar-foreground: 0.94 0.008 90;
+    --sidebar-primary: 0.82 0.18 132;
+    --sidebar-primary-foreground: 0.12 0.006 270;
+    --sidebar-accent: 0.22 0.01 270;
+    --sidebar-accent-foreground: 0.94 0.008 90;
+    --sidebar-border: 0.28 0.01 270;
+    --sidebar-ring: 0.82 0.18 132;
+
+    /* Custom tokens */
+    --done-color: 0.82 0.18 132;
+    --done-bg: 0.18 0.04 132;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .text-done {
+    color: oklch(var(--done-color));
+  }
+
+  .bg-done {
+    background-color: oklch(var(--done-bg));
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .strike-through-animate {
+    position: relative;
+  }
+
+  .strike-through-animate::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0;
+    height: 1.5px;
+    background-color: oklch(var(--done-color));
+    transition: width 0.3s ease-out;
+  }
+
+  .strike-through-animate.done::after {
+    width: 100%;
+  }
+}
